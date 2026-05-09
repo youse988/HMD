@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HMD OFFICE - Boutique en ligne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <img src="IMG/LOGOHH.jpeg" alt="HMD OFFICE Logo" class="site-logo" />
+      <span>HMD OFFICE</span>
+    </div>
+    <nav id="mainNav">
+      <a href="#home" data-i18n="nav-home">Home</a>
+      <a href="#catalogue" data-i18n="nav-catalogue">Catalogue</a>
+      <a href="#contact" data-i18n="nav-contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="langToggle" class="lang-btn" aria-label="Changer de langue">AR</button>
+      <button id="cartBtn" class="cart-btn" aria-label="Panier">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <span id="cartCount">0</span>
+      </button>
+      <button id="menuToggle" class="menu-toggle" aria-label="Ouvrir le menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="contact-ticker">
+    <div class="ticker-text" data-i18n="contact-ticker">
+      Contactez-nous pour commander : 0550 00 00 00
+    </div>
+    <div class="ticker-text" data-i18n="contact-ticker">
+      Contactez-nous pour commander : 0550 00 00 00
+    </div>
+  </div>
+
+  <main>
+    <section id="page-home" class="page">
+      <section class="hero">
+        <div class="hero-content">
+          <h1 data-i18n="hero-title">Bienvenue dans notre boutique exclusive HMD OFFICE</h1>
+          <p data-i18n="hero-desc">
+            Bienvenue dans notre boutique en ligne spécialisée dans la vente de chaises modernes et confortables. Nous
+            vous proposons une large sélection de chaises adaptées à tous les goûts et à tous les espaces : salon, salle
+            à manger, bureau ou extérieur.
+          </p>
+          <a href="#catalogue" class="cta" data-i18n="hero-cta">Voir le catalogue</a>
+        </div>
+      </section>
+
+      <section class="carousel-section">
+        <div class="section-header">
+          <h2 data-i18n="section-products">Nos produits</h2>
+        </div>
+        <div class="carousel-wrapper">
+          <button class="scroll-btn" data-target="activeProducts" data-dir="left">‹</button>
+          <div id="activeProducts" class="carousel-track"></div>
+          <button class="scroll-btn" data-target="activeProducts" data-dir="right">›</button>
+        </div>
+      </section>
+
+      <section class="carousel-section">
+        <div class="section-header">
+          <h2 data-i18n="section-arrivals">Notre arrivage</h2>
+        </div>
+        <div class="carousel-wrapper">
+          <button class="scroll-btn" data-target="newArrivals" data-dir="left">‹</button>
+          <div id="newArrivals" class="carousel-track"></div>
+          <button class="scroll-btn" data-target="newArrivals" data-dir="right">›</button>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <h2 data-i18n="section-reviews">Donnez votre avis</h2>
+        <form id="reviewForm" class="review-form">
+          <input type="text" name="nom" placeholder="Votre nom" data-i18n-placeholder="review-name-placeholder" required />
+          <input type="email" name="email" placeholder="Votre email" data-i18n-placeholder="review-email-placeholder" required />
+          <textarea name="avis" placeholder="Votre avis sur nos chese..." data-i18n-placeholder="review-msg-placeholder" rows="4" required></textarea>
+          <button type="submit" data-i18n="review-submit">Envoyer</button>
+        </form>
+        <p id="reviewMessage" class="form-message"></p>
+      </section>
+    </section>
+
+    <section id="page-catalogue" class="page">
+      <section class="catalogue-section">
+        <div class="section-header">
+          <h2 data-i18n="catalogue-title">Catalogue</h2>
+        </div>
+        <div id="catalogueGrid" class="catalogue-grid"></div>
+      </section>
+    </section>
+
+    <section id="page-contact" class="page">
+      <section class="contact-section">
+        <h2 data-i18n="contact-title">Contact</h2>
+        <p data-i18n="contact-desc">Retrouvez-nous sur :</p>
+        <div class="contact-links">
+          <a href="https://www.instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://www.whatsapp.com" target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href="https://www.facebook.com" target="_blank" rel="noreferrer">Facebook</a>
+        </div>
+      </section>
+    </section>
+
+    <section id="page-produit" class="page product-page">
+      <div id="productDetail" class="product-detail"></div>
+    </section>
+  </main>
+
+  <aside id="cartPanel" class="cart-panel">
+    <div class="cart-header">
+      <h3 data-i18n="cart-title">Votre panier</h3>
+      <button id="closeCart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div id="cartTotal" class="cart-total">Total: 0,00 €</div>
+
+    <form id="checkoutForm" class="checkout-form">
+      <h4 data-i18n="checkout-title">Informations client</h4>
+      
+      <div class="input-with-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <input type="text" name="nom" placeholder="Nom complet" data-i18n-placeholder="checkout-name" required />
+      </div>
+
+      <div class="input-with-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <input type="text" name="telephone" placeholder="Téléphone" data-i18n-placeholder="checkout-phone" required />
+      </div>
+
+      <div class="input-with-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <input type="email" name="email" placeholder="Email" data-i18n-placeholder="checkout-email" required />
+      </div>
+
+      <div class="input-with-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <select name="wilaya" class="wilaya-select" required>
+        <option value="" disabled selected data-i18n="checkout-wilaya">Sélectionnez votre Wilaya</option>
+        <option value="01">01 - Adrar</option>
+        <option value="02">02 - Chlef</option>
+        <option value="03">03 - Laghouat</option>
+        <option value="04">04 - Oum El Bouaghi</option>
+        <option value="05">05 - Batna</option>
+        <option value="06">06 - Béjaïa</option>
+        <option value="07">07 - Biskra</option>
+        <option value="08">08 - Béchar</option>
+        <option value="09">09 - Blida</option>
+        <option value="10">10 - Bouira</option>
+        <option value="11">11 - Tamanrasset</option>
+        <option value="12">12 - Tébessa</option>
+        <option value="13">13 - Tlemcen</option>
+        <option value="14">14 - Tiaret</option>
+        <option value="15">15 - Tizi Ouzou</option>
+        <option value="16">16 - Alger</option>
+        <option value="17">17 - Djelfa</option>
+        <option value="18">18 - Jijel</option>
+        <option value="19">19 - Sétif</option>
+        <option value="20">20 - Saïda</option>
+        <option value="21">21 - Skikda</option>
+        <option value="22">22 - Sidi Bel Abbès</option>
+        <option value="23">23 - Annaba</option>
+        <option value="24">24 - Guelma</option>
+        <option value="25">25 - Constantine</option>
+        <option value="26">26 - Médéa</option>
+        <option value="27">27 - Mostaganem</option>
+        <option value="28">28 - M'Sila</option>
+        <option value="29">29 - Mascara</option>
+        <option value="30">30 - Ouargla</option>
+        <option value="31">31 - Oran</option>
+        <option value="32">32 - El Bayadh</option>
+        <option value="33">33 - Illizi</option>
+        <option value="34">34 - Bordj Bou Arreridj</option>
+        <option value="35">35 - Boumerdès</option>
+        <option value="36">36 - El Tarf</option>
+        <option value="37">37 - Tindouf</option>
+        <option value="38">38 - Tissemsilt</option>
+        <option value="39">39 - El Oued</option>
+        <option value="40">40 - Khenchela</option>
+        <option value="41">41 - Souk Ahras</option>
+        <option value="42">42 - Tipaza</option>
+        <option value="43">43 - Mila</option>
+        <option value="44">44 - Aïn Defla</option>
+        <option value="45">45 - Naâma</option>
+        <option value="46">46 - Aïn Témouchent</option>
+        <option value="47">47 - Ghardaïa</option>
+        <option value="48">48 - Relizane</option>
+        <option value="49">49 - Timimoun</option>
+        <option value="50">50 - Bordj Badji Mokhtar</option>
+        <option value="51">51 - Ouled Djellal</option>
+        <option value="52">52 - Béni Abbès</option>
+        <option value="53">53 - In Salah</option>
+        <option value="54">54 - In Guezzam</option>
+        <option value="55">55 - Touggourt</option>
+        <option value="56">56 - Djanet</option>
+        <option value="57">57 - El M'Ghair</option>
+        <option value="58">58 - El Meniaa</option>
+      </select>
+      </div>
+
+      <div class="input-with-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M20.47 6.85 15.15 1.53a2 2 0 0 0-2.83 0L2 11.83"/><path d="m22 22-1-1v-3l-9-9"/><path d="M3.53 17.15 8.85 22.47a2 2 0 0 0 2.83 0L22 12.17"/></svg>
+        <input type="text" name="adresse" placeholder="Adresse complète" data-i18n-placeholder="checkout-address" required />
+      </div>
+      <button type="submit" data-i18n="checkout-submit">Valider la commande</button>
+    </form>
+    <p id="checkoutMessage" class="form-message"></p>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
